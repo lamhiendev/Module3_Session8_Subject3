@@ -1,17 +1,14 @@
 package com.github.hienlamdev.bookstore.Model.Entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.springframework.stereotype.Service;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
-@Service
+@Setter
 @Builder
 @Table(name = "book")
 public class Book {

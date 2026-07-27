@@ -1,6 +1,8 @@
 package com.github.hienlamdev.bookstore.Service;
 
+import com.github.hienlamdev.bookstore.Exception.ResourceNotFoundException;
 import com.github.hienlamdev.bookstore.Model.DTO.BookCreateDTO;
+import com.github.hienlamdev.bookstore.Model.DTO.BookUpdateDTO;
 import com.github.hienlamdev.bookstore.Model.Entity.Book;
 import com.github.hienlamdev.bookstore.Repository.BookRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,5 +48,11 @@ public class BookService {
                 .coverUrl(uploadBook(request.getCoverImage()))
                 .build();
         return bookRepository.save(newBook);
+    }
+
+    public Book UpdateBook(Long id, BookUpdateDTO dto){
+        Book existingBook = bookRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy sách với ID"));
+        existingBook.setStock(dto.getStock());
+        return bookRepository.save(existingBook);
     }
 }
