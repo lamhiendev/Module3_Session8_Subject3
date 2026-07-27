@@ -25,4 +25,9 @@ public class BookController {
         bookService.UpdateBook(id, dto);
         return new ResponseEntity<>("Book updated", HttpStatus.OK);
     }
+    @GetMapping("/{id}")
+    public ResponseEntity<String> getBookById(@PathVariable Long id) {
+        bookService.GetBook(id);
+        return new ResponseEntity<>("Book found", HttpStatus.OK);
+    }
 }
